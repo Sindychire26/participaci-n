@@ -8,7 +8,7 @@
 <body>
     <h1>Generar reporte de categorías</h1>
     <hr>
-    <select name="cbxIdFam" id="cbxIdFam">
+    <select name="cbxIdFam" id="cbxIdFam" onchange="generarreporte();">
         <option value="0">Seleccione Familia</option>
         <?php
             require_once 'conexion.php';
@@ -26,3 +26,10 @@
     </select>
 </body>
 </html>
+
+<script>
+    function generarreporte(){
+        idfam=document.getElementById('cbxIdFam').value;
+        window.location.href='reportecategorias.php?idfam='+idfam;
+    }
+</script>
