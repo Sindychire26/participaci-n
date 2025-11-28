@@ -7,15 +7,15 @@
 </head>
 <body>
     <div>
-        <h1>Inserción de Categorias</h1>
+        <h1>Inserción de Especialidades</h1>
         <hr>
         <form action="" method="post">
             <input type="text" name="txtNom" placeHolder="Ingrese Nombre">
-            <select name="cbxIdFam">
-                <option value="0">Seleccione Familia</option>
+            <select name="cbxIdEscuela">
+                <option value="0">Seleccione Escuela</option>
                 <?php
                     require_once 'conexion.php';
-                    $sql='select * from familia';
+                    $sql='select * from escuela';
                     $ps= $cn->prepare($sql);
                     $ps->execute();
                     $filas= $ps->fetchAll();
@@ -37,12 +37,12 @@
 <?php
     if($_POST){
         $nom=$_POST['txtNom'];
-        $idfam=$_POST['cbxIdFam'];
-        $sql='insert into categoria (nombre, idfamilia) values (:nom, :idfam)';
+        $idescuela=$_POST['cbxIdEscuela'];
+        $sql='insert into especialidad (nombre, idescuela) values (:nom, :idescuela)';
         $ps=$cn->prepare($sql);
         $ps->bindParam(':nom', $nom);
-        $ps->bindParam(':idfam', $idfam);
+        $ps->bindParam(':idescuela', $idescuela);
         $ps->execute();
-        header('Location: cargarcategorias.php');
+        header('Location: cargarespecialidad.php');
     }
 ?>

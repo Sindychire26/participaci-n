@@ -7,12 +7,12 @@
 </head>
 <body>
     <div>
-        <h1>Módulo de Categorías</h1>
+        <h1>Módulo de especialidades</h1>
         <hr>
-        <a href="guardarcategoria.php">Crear Nuevo</a>
+        <a href="guardarespecialidad.php">Crear Nuevo</a>
         <?php
             require_once 'conexion.php';
-            $sql='select * from categoria';
+            $sql='select * from especialidad';
             $ps= $cn->prepare($sql);
             $ps->execute();
             $filas= $ps->fetchAll();
@@ -22,7 +22,7 @@
                 <tr>
                     <th>Id</th>
                     <th>Nombre</th>
-                    <th>IdFamilia</th>
+                    <th>IdEscuela</th>
                 </tr>
             </thead>
             <tbody>

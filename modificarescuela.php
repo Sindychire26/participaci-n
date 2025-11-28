@@ -8,20 +8,19 @@
 <body>
     <?php
         require_once 'conexion.php';
-        $idfam=$_GET['idfam'];
-        $sql='select * from familia where idfamilia=:idfam';
+        $idescuela=$_GET['idescuela'];
+        $sql='select * from escuela where idescuela=:idescuela';
         $ps=$cn->prepare($sql);
-        $ps->bindParam(':idfam', $idfam);
+        $ps->bindParam(':idescuela', $idescuela);
         $ps->execute();
         $fila=$ps->fetch();
     ?>
     <div>
-        <h1>Modificación de Familias</h1>
+        <h1>Modificación de escuela</h1>
         <hr>
         <form action="" method="post">
             <input type="hidden" name="txtId" value="<?=$fila[0]?>">
             <input type="text" name="txtNom" value="<?=$fila[1]?>">
-            <input type="text" name="txtDes" value="<?=$fila[2]?>">
             <br>
             <input type="submit" value="Modificar">
         </form>
@@ -33,13 +32,11 @@
     if($_POST){
         $id=$_POST['txtId'];
         $nom=$_POST['txtNom'];
-        $des=$_POST['txtDes'];
-        $sql='update familia set nombre=:nom, descripcion=:des where idfamilia=:id';
+        $sql='update escuela set nombre=:nom where idescuela=:id';
         $ps=$cn->prepare($sql);
         $ps->bindParam(':nom', $nom);
-        $ps->bindParam(':des', $des);
         $ps->bindParam(':id', $id);
         $ps->execute();
-        header('Location: cargarfamilias.php');
+        header('Location: cargarescuela.php');
     }
 ?>

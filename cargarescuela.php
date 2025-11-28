@@ -7,12 +7,12 @@
 </head>
 <body>
     <div>
-        <h1>Módulo de Familias</h1>
+        <h1>Módulo de Escuela</h1>
         <hr>
-        <a href="guardarfamilia.php">Crear Nuevo</a>
+        <a href="guardarescuela.php">Crear Nuevo</a>
         <?php
             require_once 'conexion.php';
-            $sql='select * from familia';
+            $sql='select * from escuela';
             $ps= $cn->prepare($sql);
             $ps->execute();
             $filas= $ps->fetchAll();
@@ -22,7 +22,6 @@
                 <tr>
                     <th>Id</th>
                     <th>Nombre</th>
-                    <th>Descripción</th>
                     <th>Modificar</th>
                     <th>Borrar</th>
                 </tr>
@@ -34,9 +33,8 @@
                 <tr>
                     <td><?=$f[0]?></td>
                     <td><?=$f[1]?></td>
-                    <td><?=$f[2]?></td>
-                    <td><a href="modificarfamilia.php?idfam=<?=$f[0]?>">Modificar</a></td>
-                    <td><a href="borrarfamilia.php?idfam=<?=$f[0]?>">Borrar</a></td>
+                    <td><a href="modificarescuela.php?idescuela=<?=$f[0]?>">Modificar</a></td>
+                    <td><a href="borrarescuela.php?idescuela=<?=$f[0]?>">Borrar</a></td>
                 </tr>
                 <?php
                     }       

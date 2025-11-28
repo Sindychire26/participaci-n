@@ -1,7 +1,7 @@
 <?php
     #COMPONENTE REUTILIZABLE PARA NUESTROS MÓDULOS PHP
-    $url='pgsql:host=localhost; dbname=ventasdbaqp';
-    $user='postgres';
-    $password='123';
+    $url='mysql:host=localhost; dbname=escuela';
+    $user='root';
+    $password='';
     $cn=new PDO($url, $user, $password);
 ?>

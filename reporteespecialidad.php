@@ -7,14 +7,14 @@
 </head>
 <body>
     <div>
-        <h1>Categorías por Familia</h1>
+        <h1>Categorías por especialidades</h1>
         <hr>
         <?php
             require_once 'conexion.php';
-            $idfam=$_GET['idfam'];
-            $sql='select * from categoria where idfamilia=:idfam';
+            $idescuela=$_GET['idescuela'];
+            $sql='select * from especialidad where idescuela=:idescuela';
             $ps= $cn->prepare($sql);
-            $ps->bindParam(':idfam', $idfam);
+            $ps->bindParam(':idescuela', $idescuela);
             $ps->execute();
             $filas= $ps->fetchAll();
         ?>
@@ -23,7 +23,7 @@
                 <tr>
                     <th>Id</th>
                     <th>Nombre</th>
-                    <th>IdFamilia</th>
+                    <th>IdEscuela</th>
                 </tr>
             </thead>
             <tbody>
